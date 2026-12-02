@@ -1,0 +1,23 @@
+use std::env;
+use std::fs::File;
+use std::io::Write;
+use std::process::exit;
+
+fn main() {
+    let cmd_args: Vec<String> = env::args().collect();
+    let input_path = &cmd_args[1];
+    let input = match std::fs::read_to_string(&input_path) {
+        Ok(contenu) => contenu,
+        Err(e) => {
+            println!("Erreur lors de l’ouverture de '{input_path}: {}", e);
+            exit(255)
+        }
+    };
+    let output = input.to_uppercase();
+    if cmd_args.len() == 2 {
+        println!("{output}");
+    } else {
+        let output_path = &cmd_args[2];
+        todo!("Q30: écriture dans un fichier à implémenter");
+    }
+}

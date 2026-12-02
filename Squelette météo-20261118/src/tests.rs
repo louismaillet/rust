@@ -1,4 +1,4 @@
-use crate::{Ciel, decrit_ciel, to_farenheit, que_porter};
+use crate::{Ciel, alerte, decrit_ciel, que_porter, to_farenheit};
 
 #[test]
 fn test_decrit_ciel() {
@@ -7,7 +7,6 @@ fn test_decrit_ciel() {
     let n = decrit_ciel(Ciel::Nuageux);
     assert!(!n.contains("░"));
 }
-
 
 #[test]
 fn test_conversion_farenheit() {
@@ -22,7 +21,13 @@ fn test_que_porter() {
     let mut t = 30.0;
     assert_eq!(que_porter(t), "un T-shirt");
     t = 20.0;
-    assert_eq!(que_porter(t), "une chemise");    
+    assert_eq!(que_porter(t), "une chemise");
     t = -15.0;
     assert_eq!(que_porter(t), "un anorak");
+}
+
+#[test]
+fn test_alerte() {
+    assert_eq!(false, alerte(Ciel::Clair));
+    assert_eq!(true, alerte(Ciel::Pluie(15.0)));
 }

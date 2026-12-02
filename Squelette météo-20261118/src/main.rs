@@ -2,17 +2,16 @@ mod tests;
 
 fn main() {
     let meteo_ajh_orleans = Meteo {
-	temperature: 15.0,
-	ciel: Ciel::Clair,
+        temperature: 15.0,
+        ciel: Ciel::Clair,
     };
     let meteo_dm_orleans = Meteo {
         temperature: 11.0,
         ciel: Ciel::Pluie(3.0),
     };
-    
+
     println!("Hello, world!");
 }
-
 
 /// L’état du ciel un jour donné
 #[derive(Clone, Copy, Debug)]
@@ -30,9 +29,8 @@ enum Ciel {
     Neige(f32),
 
     /// Brouillard
-    Brouillard
+    Brouillard,
 }
-
 
 #[derive(Debug, Copy, Clone)]
 struct Meteo {
@@ -40,33 +38,39 @@ struct Meteo {
     ciel: Ciel,
 }
 
-
-
 fn decrit_ciel(c: Ciel) -> &'static str {
     match c {
-	Ciel::Clair => "il fait beau, youpi!",
-	Ciel::Nuageux => "il y a des nuages :-(",
-	Ciel::Brouillard => "Il░y a d░░brouillard, on░░’y v░░t rie░",
-	Ciel::Neige(_) | Ciel::Pluie(_) => "risque d’intempéries",
+        Ciel::Clair => "il fait beau, youpi!",
+        Ciel::Nuageux => "il y a des nuages :-(",
+        Ciel::Brouillard => "Il░y a d░░brouillard, on░░’y v░░t rie░",
+        Ciel::Neige(_) | Ciel::Pluie(_) => "risque d’intempéries",
     }
 }
 
-
 fn to_farenheit(t_celsius: f32) -> f32 {
-    t_celsius * 9.0/5.0 + 32.0
+    t_celsius * 9.0 / 5.0 + 32.0
 }
 
 fn que_porter(temperature: f32) -> &'static str {
     if temperature < 10.0 {
         return "un anorak";
-    }
-    else if temperature < 0.0 {
-	return "un bon manteau";
+    } else if temperature < 0.0 {
+        return "un bon manteau";
     } else if temperature < 15.0 {
-	return "un petit pull";
+        return "un petit pull";
     } else if temperature < 25.0 {
-	return "une chemise";
+        return "une chemise";
     } else {
-	return "un T-shirt";
+        return "un T-shirt";
+    }
+}
+
+fn alerte(c: Ciel) -> bool {
+    match c {
+        Ciel::Brouillard => false,
+        Ciel::Nuageux => false,
+        Ciel::Clair => false,
+        Ciel::Pluie(val) => val >= 10.0,
+        Ciel::Neige(val) => val >= 5.0,
     }
 }
